@@ -9,4 +9,7 @@ hl.config {
         focus_on_activate = false,
         disable_splash_rendering = true,
     },
+    xwayland = {
+        force_zero_scaling = true,
+    },
 }

@@ -41,4 +41,8 @@ hl.on('hyprland.start', function()
   --vfs-cache-max-size 2G \
   --vfs-cache-max-age 24h \
   --daemon'
+
+    hl.exec_cmd 'nautilus' -- due to long startup time for first launch
+
+    hl.exec_cmd 'bitwarden-desktop'
 end)

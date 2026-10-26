@@ -5,7 +5,8 @@ import Quickshell
 import QtQuick
 
 Singleton {
-    readonly property color bg: Qt.color("#eef1f2")
+    // readonly property color bg: Qt.color("#eef1f2")
+    readonly property color bg: Qt.rgba(238 / 255, 241 / 255, 242 / 255, 0.7)
     readonly property color bg2: Qt.color("#e0e5e7")
     readonly property color emph: Qt.color("#2F6277")
     function textColor(backgroundColor) {

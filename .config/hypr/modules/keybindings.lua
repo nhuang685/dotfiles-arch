@@ -4,7 +4,7 @@
 
 -- Set programs that you use
 local terminal = 'ghostty'
-local fileManager = 'nautilus'
+local fileManager = 'nautilus --new-window'
 local menu = 'hyprlauncher'
 local browser = 'firefox --profile ~/.config/mozilla/firefox/ioedvixx.default-release'
 local school = 'firefox --profile ~/.config/mozilla/firefox/foto4ODB.Profile\\ 1'

@@ -3,6 +3,7 @@ import Quickshell
 import QtQuick.Layouts
 import qs.config
 import qs.components
+import Quickshell.Wayland
 import "components"
 
 Variants {
@@ -21,6 +22,7 @@ Variants {
 
         color: Colors.bg
         // color: "transparent"
+        BackgroundEffect.blurRegion: Region { item: root.contentItem }
 
         Item {
             anchors {
