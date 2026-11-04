@@ -26,3 +26,8 @@ hl.gesture {
     direction = 'horizontal',
     action = 'workspace',
 }
+
+hl.device {
+    name = 'opentabletdriver-virtual-artist-tablet',
+    output = 'HDMI-A-3',
+}

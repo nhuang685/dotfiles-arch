@@ -54,3 +54,14 @@ hl.window_rule {
     match = { class = 'vesktop' },
     workspace = '2',
 }
+
+hl.config {
+    general = {
+        allow_tearing = true,
+    },
+}
+
+hl.window_rule {
+    match = { class = '.*osu.*' },
+    immediate = true,
+}

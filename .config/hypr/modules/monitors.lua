@@ -20,6 +20,10 @@ hl.monitor {
     mode = '3840x2160@143.99Hz',
     position = 'auto',
     scale = '1.67',
+    bitdepth = 10,
+    cm = 'srgb',
+    sdr_eotf = 'gamma22',
+    vrr = 0,
 }
 hl.monitor {
     output = 'HDMI-A-1',
