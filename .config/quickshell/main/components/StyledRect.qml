@@ -4,6 +4,7 @@ import qs.config
 Rectangle {
     property real extra: 0
     property string text
+    property alias textFormat: st.textFormat
     implicitWidth: st.implicitWidth + extra
     implicitHeight: st.implicitHeight
     radius: Config.radius

@@ -19,9 +19,9 @@ StyledRect {
             panelWindow: root.panelWindow
         }
 
-        // Network {
-        //     Layout.fillHeight: true
-        // }
+        Network {
+            Layout.fillHeight: true
+        }
 
         Volume {
             Layout.fillHeight: true
