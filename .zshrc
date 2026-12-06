@@ -320,3 +320,17 @@ transr() {
 cr-link() {
   ifuse --documents org.videolan.vlc-ios ~/iphone-files
 }
+
+function y() {
+	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+	command rm -f -- "$tmp"
+}
+
+export PATH="$HOME/.cargo/bin:$PATH"
+
+osu() {
+  PIPEWIRE_LATENCY=64/48000 osu-lazer
+}

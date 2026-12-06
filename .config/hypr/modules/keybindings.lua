@@ -4,7 +4,8 @@
 
 -- Set programs that you use
 local terminal = 'ghostty'
-local fileManager = 'nautilus --new-window'
+-- local fileManager = 'nautilus --new-window'
+local fileManager = 'thunar'
 local menu = 'hyprlauncher'
 local browser = 'firefox --profile ~/.config/mozilla/firefox/ioedvixx.default-release'
 local school = 'firefox --profile ~/.config/mozilla/firefox/foto4ODB.Profile\\ 1'
@@ -37,13 +38,36 @@ hl.bind(mainMod .. ' + N', hl.dsp.exec_cmd 'swaync-client -t -sw')
 hl.bind(mainMod .. ' + O', hl.dsp.exec_cmd ' hyprpicker | wl-copy')
 
 -- Select an area and open it in swappy:
+-- hl.bind(
+--     'Print',
+--     hl.dsp.exec_cmd 'grim - | satty -f - --copy-command wl-copy -o "~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"'
+-- )
+-- hl.bind(
+--     mainMod .. ' + Print',
+--     hl.dsp.exec_cmd 'grim -g "$(slurp -d)" - | satty -f - --copy-command wl-copy -o "~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"'
+-- )
+
 hl.bind(
     'Print',
-    hl.dsp.exec_cmd 'grim - | satty -f - --copy-command wl-copy -o "~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"'
+    hl.dsp.exec_cmd 'sh -c \'mkdir -p "$HOME/Pictures/Screenshots"; grim - | tee "$HOME/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png" | wl-copy --type image/png\''
 )
+
+-- Screenshot: copy + save + edit
+hl.bind(
+    'SHIFT + Print',
+    hl.dsp.exec_cmd 'sh -c \'mkdir -p "$HOME/Pictures/Screenshots"; grim - | tee "$HOME/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png" | wl-copy --type image/png; wl-paste --type image/png | satty -f - --copy-command wl-copy -o "$HOME/Pictures/Screenshots/%Y%m%d_%H%M%S_edited.png"\''
+)
+
+-- Screenshot: copy + save
 hl.bind(
     mainMod .. ' + Print',
-    hl.dsp.exec_cmd 'grim -g "$(slurp -d)" - | satty -f - --copy-command wl-copy -o "~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"'
+    hl.dsp.exec_cmd 'sh -c \'mkdir -p "$HOME/Pictures/Screenshots"; grim -g "$(slurp -d)" - | tee "$HOME/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png" | wl-copy --type image/png\''
+)
+
+-- Screenshot: copy + save + edit
+hl.bind(
+    mainMod .. ' + SHIFT + Print',
+    hl.dsp.exec_cmd 'sh -c \'mkdir -p "$HOME/Pictures/Screenshots"; grim -g "$(slurp -d)" - | tee "$HOME/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png" | wl-copy --type image/png; wl-paste --type image/png | satty -f - --copy-command wl-copy -o "$HOME/Pictures/Screenshots/%Y%m%d_%H%M%S_edited.png"\''
 )
 
 hl.bind(mainMod .. ' + V', hl.dsp.window.float { action = 'toggle' })
@@ -129,3 +153,13 @@ hl.bind('SUPER + G', function()
         },
     }
 end, { description = 'Toggle gamma 1.20' })
+
+-- OBS Studio Global Hotkeys
+local obs = [[class:com\.obsproject\.Studio]]
+
+-- Recording
+hl.bind('SUPER + F9', hl.dsp.pass { window = obs }) -- Start Recording
+
+-- Replay Buffer
+hl.bind('SUPER + F5', hl.dsp.pass { window = obs }) -- Start Replay Buffer
+hl.bind('SUPER + F7', hl.dsp.pass { window = obs }) -- Save Replay

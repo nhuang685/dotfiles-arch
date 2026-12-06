@@ -11,7 +11,7 @@ hl.monitor {
 }
 hl.monitor {
     output = 'DP-4',
-    mode = '3840x2160@60.00Hz',
+    mode = '3840x2160@143.99Hz',
     position = 'auto',
     scale = '1.67',
 }
@@ -20,10 +20,11 @@ hl.monitor {
     mode = '3840x2160@143.99Hz',
     position = 'auto',
     scale = '1.67',
-    bitdepth = 10,
+    -- scale = '2',
+    -- bitdepth = 10,
     cm = 'srgb',
-    sdr_eotf = 'gamma22',
-    vrr = 0,
+    -- sdr_eotf = 'gamma22',
+    -- vrr = 0,
 }
 hl.monitor {
     output = 'HDMI-A-1',
