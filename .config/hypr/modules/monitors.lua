@@ -13,7 +13,8 @@ hl.monitor {
     output = 'DP-4',
     mode = '3840x2160@143.99Hz',
     position = 'auto',
-    scale = '1.67',
+    -- scale = '1.67',
+    scale = '2',
 }
 hl.monitor {
     output = 'HDMI-A-3',

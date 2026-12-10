@@ -4,9 +4,12 @@ import Quickshell.Networking as Net
 import QtQuick
 import qs.components
 import qs.config
+import qs.services
 
 StyledRect {
     id: root
+
+    readonly property bool screenSharing: ScreenSharing.active
 
     readonly property Net.Network activeWifi: {
         for (const device of Net.Networking.devices.values) {
@@ -49,19 +52,29 @@ StyledRect {
     color: Colors.emph
     extra: 15
     textFormat: Text.PlainText
-    text: `${root.wifiLabel} · ${root.connectivity.icon}`
+    text: root.screenSharing ? root.connectivity.icon : `${root.wifiLabel} · ${root.connectivity.icon}`
 
-    Accessible.role: Accessible.Button
-    Accessible.name: `${root.wifiLabel} · ${root.connectivity.label}`
-    Accessible.onPressAction: panel.visible = !panel.visible
+    Accessible.role: root.screenSharing ? Accessible.StaticText : Accessible.Button
+    Accessible.name: `${root.screenSharing ? "Wi-Fi" : root.wifiLabel} · ${root.connectivity.label}`
+    Accessible.onPressAction: root.togglePanel()
+
+    function togglePanel(): void {
+        if (!root.screenSharing)
+            panel.visible = !panel.visible
+    }
+
+    onScreenSharingChanged: {
+        if (root.screenSharing)
+            panel.visible = false
+    }
 
     MouseArea {
         id: mouse
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton
         hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        onClicked: panel.visible = !panel.visible
+        cursorShape: root.screenSharing ? Qt.ArrowCursor : Qt.PointingHandCursor
+        onClicked: root.togglePanel()
         onContainsMouseChanged: {
             if (!containsMouse)
                 tooltip.visible = false
@@ -94,7 +107,7 @@ StyledRect {
         anchor.adjustment: PopupAdjustment.Slide
         implicitWidth: Math.ceil(tooltipText.implicitWidth)
         implicitHeight: Math.ceil(tooltipText.implicitHeight)
-        color: "transparent"
+        color: Colors.transparent
 
         StyledRect {
             anchors.fill: parent

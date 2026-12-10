@@ -63,7 +63,7 @@ ColumnLayout {
             font.family: Fonts.fontFamily
             font.pointSize: Fonts.fontSize
             color: Colors.textColor(Colors.bg)
-            placeholderTextColor: Qt.darker(Colors.bg2, 2)
+            placeholderTextColor: Colors.placeholderText
             selectByMouse: true
             background: StyledRect {
                 color: Colors.bg

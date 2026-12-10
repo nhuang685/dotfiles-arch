@@ -11,8 +11,7 @@ StyledRect {
     readonly property int index: workspace.id
     readonly property bool isSpecial: index < 1 || index > 10
     property bool isActive: workspace.focused
-    // color: isActive ? Colors.emph : (workspace.urgent ? "#ad0000" : Colors.bg2)
-    color: workspace.urgent ? "#ad0000" : (isActive ? Colors.emph : Colors.bg2)
+    color: workspace.urgent ? Colors.urgent : (isActive ? Colors.emph : Colors.bg2)
     text: isSpecial ? 'S' : index
 
     MouseArea {

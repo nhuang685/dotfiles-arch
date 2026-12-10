@@ -21,7 +21,6 @@ Variants {
         implicitWidth: screen.width
 
         color: Colors.bg
-        // color: "transparent"
         BackgroundEffect.blurRegion: Region { item: root.contentItem }
 
         Item {

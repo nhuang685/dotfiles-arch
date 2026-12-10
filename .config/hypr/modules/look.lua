@@ -25,12 +25,16 @@ hl.config {
     },
 
     decoration = {
-        rounding = 10,
+        -- rounding = 10,
+        rounding = 0,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
         active_opacity = 1.0,
         inactive_opacity = 1.0,
+
+        -- Keep the requesting window bright behind modal dialogs.
+        dim_modal = false,
 
         shadow = {
             enabled = true,
@@ -49,6 +53,7 @@ hl.config {
 
     animations = {
         enabled = true,
+        -- enabled = false,
     },
 }
 

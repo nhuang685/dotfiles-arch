@@ -34,7 +34,7 @@ PopupWindow {
     anchor.gravity: Edges.Bottom | Edges.Left
     anchor.margins.bottom: -6
     anchor.adjustment: PopupAdjustment.Slide
-    color: "transparent"
+    color: Colors.transparent
     grabFocus: true
     implicitWidth: 440
     implicitHeight: Math.min(editingEnterprise ? 555 : 388, (screen?.height ?? 600) - 40)
@@ -243,7 +243,7 @@ PopupWindow {
                         font.family: Fonts.fontFamily
                         font.pointSize: Fonts.fontSize
                         color: Colors.textColor(Colors.bg)
-                        placeholderTextColor: Qt.darker(Colors.bg2, 2)
+                        placeholderTextColor: Colors.placeholderText
                         background: StyledRect {
                             color: Colors.bg
                             border.color: Colors.emph

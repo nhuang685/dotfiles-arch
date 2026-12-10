@@ -7,5 +7,5 @@ Text {
         family: Fonts.fontFamily
         pointSize: Fonts.fontSize
     }
-    color: "#000000"
+    color: Colors.darkText
 }
